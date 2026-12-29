@@ -1,0 +1,20 @@
+# Main configuration file of the project.
+# uv reads it to know which Python version and libraries to install.
+
+[project]
+# Name of the project, in lowercase.
+name = "verihand"
+
+# Current version. We start at 0.0.1 and will reach 0.1.0
+# when the French part works from start to finish.
+version = "0.0.1"
+
+# Short description, the same as on GitHub.
+description = "Handwritten text recognition for French, Arabic and English, with human verification"
+
+# Python version used by the project: any 3.12 release.
+requires-python = "==3.12.*"
+
+# Libraries needed by the project. Empty for now:
+# "uv add NAME" will fill this list for us.
+dependencies = []
