@@ -1,0 +1,14 @@
+# Files and folders listed here are ignored by Git:
+# they stay on this computer and are never sent to GitHub.
+
+# Python virtual environment: contains the installed libraries.
+# It is large, and anyone can recreate it with one command.
+.venv/
+
+# Python cache: compiled files that Python creates when it runs our code.
+# They are recreated automatically, so there is no need to save them.
+__pycache__/
+
+# Secret API keys (Mistral, Anthropic, Google...).
+# This repository is public: a key pushed by mistake can be stolen and used.
+.env
