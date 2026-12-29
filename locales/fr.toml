@@ -1,0 +1,9 @@
+# French texts of the interface.
+# Each line has a name (used in the code) and the sentence shown on the page.
+# The other languages will use the same names, in their own file.
+
+# Sentence under the title of the home page.
+subtitle = "Transcription de documents manuscrits, avec vérification humaine."
+
+# Message in the blue box, until the first version is ready.
+under_construction = "Projet en cours de construction."
