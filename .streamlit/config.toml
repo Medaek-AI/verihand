@@ -1,0 +1,19 @@
+# Settings of the Streamlit application.
+# Streamlit reads this file each time the application starts.
+
+[server]
+# Only this computer can open the application.
+# Documents may be private, so we do not share them on the network.
+address = "localhost"
+
+# Do not try to open a browser, and do not ask for an email.
+# We open http://localhost:8501 ourselves.
+headless = true
+
+[browser]
+# Do not send usage statistics to Streamlit.
+gatherUsageStats = false
+
+[client]
+# Hide the buttons made for developers, such as "Deploy".
+toolbarMode = "viewer"
