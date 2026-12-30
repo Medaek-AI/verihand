@@ -21,6 +21,15 @@ dependencies = [
     "streamlit>=1.69.0",
 ]
 
+# Optional libraries: installed only by people who want to run
+# handwriting models on their own computer. They are very large.
+# Install them with: uv sync --extra local
+[project.optional-dependencies]
+local = [
+    "torch>=2.16.0",
+    "transformers>=5.27.1",
+]
+
 # Tools needed only to work on the project (tests...).
 # "uv add --dev NAME" adds a tool here.
 [dependency-groups]
