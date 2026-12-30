@@ -12,3 +12,7 @@ __pycache__/
 # Secret API keys (Mistral, Anthropic, Google...).
 # This repository is public: a key pushed by mistake can be stolen and used.
 .env
+
+# Local data: photos of handwriting and other private documents.
+# The "/" at the start means: only the "data" folder at the root.
+/data/
