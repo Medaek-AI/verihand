@@ -5,8 +5,7 @@
 # Name of the project, in lowercase.
 name = "verihand"
 
-# Current version. We start at 0.0.1 and will reach 0.1.0
-# when the French part works from start to finish.
+# 0.1.0 will be the first version that handles French from start to finish.
 version = "0.0.1"
 
 # Short description, the same as on GitHub.
@@ -38,8 +37,8 @@ dev = [
     "pytest>=9.2.0",
 ]
 
-# How to install our own code (the "src/verihand" folder) in the project
-# environment, so that every script and test can import it.
+# Install "src/verihand" as a package in the project environment,
+# so that the application, the scripts and the tests can import it.
 [build-system]
 requires = ["uv_build>=0.14.0,<0.15"]
 build-backend = "uv_build"

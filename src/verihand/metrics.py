@@ -1,9 +1,10 @@
-# Tools to measure how well a model reads.
+"""Metrics to evaluate the quality of a transcription."""
 
 # unicodedata knows the details of every character (accents, Arabic letters...).
 import unicodedata
 
-# jiwer compares two texts and counts the differences (Levenshtein distance).
+# jiwer computes the Levenshtein distance between two texts: the smallest number
+# of characters to replace, add or delete to turn one into the other.
 import jiwer
 
 

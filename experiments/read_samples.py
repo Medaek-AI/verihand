@@ -1,8 +1,7 @@
-# Read several handwritten lines with a local model and count the errors.
-# Run it from the project folder with:
+# Evaluate a local model on the handwritten sample lines.
+# Run it from the project root with:
 # uv run --extra local python experiments/read_samples.py
 
-# tomllib reads TOML files, Path builds the path to a file.
 import tomllib
 from pathlib import Path
 
@@ -26,17 +25,16 @@ SAMPLES = Path("data/samples")
 TEXTS_PATH = Path("experiments/sample_texts.toml")
 LANGUAGE = "fr"
 
-# "cuda" is the NVIDIA graphics card. Without one, use the processor (slower).
+# Use the NVIDIA GPU ("cuda") if there is one, otherwise the CPU (slower).
 device = "cuda" if torch.cuda.is_available() else "cpu"
 
-# Loading is the slow part, so we do it once, before reading the lines.
+# Loading is slow, so it is done only once, before reading the lines.
 # The first run downloads the files (about 2 GB) to ~/.cache/huggingface.
 
-# The processor converts the image into numbers for the model,
-# then converts the numbers returned by the model into text.
+# The processor prepares the image for the model, then decodes its output.
 processor = TrOCRProcessor.from_pretrained(MODEL_NAME)
 
-# ".to(device)" moves the model to the graphics card, if there is one.
+# TrOCR has two parts: an encoder for the image and a decoder for the text.
 model = VisionEncoderDecoderModel.from_pretrained(MODEL_NAME).to(device)
 
 
@@ -66,7 +64,6 @@ total_characters = 0
 for name, expected in expected_texts.items():
     read = read_line(SAMPLES / f"{name}.jpg")
 
-    # ":.0%" displays 0.11 as "11%".
     print(f"\n{name}: {character_error_rate(expected, read):.0%} of wrong characters")
     print(f"  expected: {expected}")
     print(f"  read:     {read}")
@@ -74,6 +71,7 @@ for name, expected in expected_texts.items():
     total_errors += count_errors(expected, read)
     total_characters += len(normalize(expected))
 
-# Divide the totals: a long line must count more than a short one.
+# Global rate from the totals, not an average of the rates per line:
+# otherwise, a short line would weigh as much as a long one.
 print(f"\nTotal: {total_errors} errors in {total_characters} characters")
 print(f"Character error rate: {total_errors / total_characters:.1%}")

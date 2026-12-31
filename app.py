@@ -1,28 +1,25 @@
 # Main page of the Verihand web application.
-# Start it from the project folder with: uv run streamlit run app.py
+# Run it from the project folder with: uv run streamlit run app.py
 
-# Tools included in Python, nothing to install:
-# tomllib reads TOML files, Path builds the path to a file.
 import tomllib
 from pathlib import Path
 
 # Streamlit turns a simple Python script into a web page.
-# "st" is the short name that everyone uses for it.
 import streamlit as st
 
-# Path to the French texts. "__file__" is this file (app.py), so we look for
-# the "locales" folder next to it, wherever the application is started from.
-texts_path = Path(__file__).parent / "locales" / "fr.toml"
+# Path to the French interface texts. "__file__" is this file (app.py), so we look
+# for the "locales" folder next to it, wherever the application is started from.
+TEXTS_PATH = Path(__file__).parent / "locales" / "fr.toml"
 
-# Read the file. "rb" means "read as bytes": tomllib requires it.
+# tomllib only accepts files opened in binary mode ("rb").
 # The result is a dictionary: texts["subtitle"] gives the sentence.
-with open(texts_path, "rb") as file:
+with open(TEXTS_PATH, "rb") as file:
     texts = tomllib.load(file)
 
-# Settings of the browser tab. This must be the first Streamlit command.
+# Title and icon of the browser tab.
 st.set_page_config(page_title="Verihand", page_icon="✍️")
 
-# Big title at the top of the page.
+# Page header. The project name is the same in every language.
 st.title("Verihand")
 
 # Normal text under the title.

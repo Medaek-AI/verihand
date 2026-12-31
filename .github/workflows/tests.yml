@@ -1,20 +1,20 @@
-# Runs the tests on a virtual machine (VM) provided by GitHub, to check that
-# the project also works somewhere else than on my own computer.
+# Continuous integration: run the tests on a clean virtual machine (VM) provided by GitHub,
+# to check that the project does not depend on a local setup.
 
 # Name displayed in the "Actions" tab on GitHub.
 name: Tests
 
-# When to run: each time commits are pushed.
+# When to run: each time commits are pushed, on any branch.
 on: push
 
-# What GitHub may do with the repository: only read it.
+# Read-only access to the repository contents: the tests never modify them.
 permissions:
   contents: read
 
 jobs:
   tests:
     # GitHub creates a new VM for each run, then deletes it.
-    # It uses the same Ubuntu version as my computer.
+    # Same Ubuntu version as the development environment.
     runs-on: ubuntu-24.04
 
     # The steps run one after the other. If one fails, the rest is skipped.
@@ -26,7 +26,7 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@v10.4.2
 
-      # "run" runs a command, as in the terminal.
-      # --locked: stop if uv.lock does not match pyproject.toml.
+      # "run" executes a shell command.
+      # --locked: fail if uv.lock is not up to date with pyproject.toml.
       - name: Run the tests
         run: uv run --locked pytest
