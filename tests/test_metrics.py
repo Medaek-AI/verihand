@@ -1,6 +1,6 @@
 # Tests of the error counter. We already know the right answer for each example.
 
-from verihand.metrics import character_error_rate, count_errors
+from verihand.metrics import character_error_rate, count_errors, find_differences
 
 
 def test_identical_texts_have_no_error():
@@ -33,3 +33,10 @@ def test_error_rate_of_our_first_reading():
     # We counted 6 errors by hand, for 54 characters.
     assert count_errors(expected, read) == 6
     assert character_error_rate(expected, read) == 6 / 54
+
+
+def test_differences_give_the_position_of_each_error():
+    # Wrong character: the first one, in both texts.
+    assert find_differences("fixé", "sixé") == [((0, 1), (0, 1))]
+    # Missing character: "h" is at position 2, and nothing replaces it.
+    assert find_differences("14h30", "1430") == [((2, 3), (2, 2))]

@@ -27,3 +27,18 @@ def count_errors(expected, read):
 def character_error_rate(expected, read):
     """Return the share of wrong characters (CER): 0.11 means 11 %."""
     return count_errors(expected, read) / len(normalize(expected))
+
+
+def find_differences(expected, read):
+    """Return the positions of the differences between two texts.
+
+    Each difference is a pair: (start, end) in the expected text, then
+    (start, end) in the text that was read. The positions refer to the
+    normalized texts. An empty range means a missing or an extra character.
+    """
+    result = jiwer.process_characters(normalize(expected), normalize(read))
+    return [
+        ((chunk.ref_start_idx, chunk.ref_end_idx), (chunk.hyp_start_idx, chunk.hyp_end_idx))
+        for chunk in result.alignments[0]
+        if chunk.type != "equal"
+    ]
