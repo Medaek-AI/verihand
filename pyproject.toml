@@ -36,3 +36,9 @@ local = [
 dev = [
     "pytest>=9.2.0",
 ]
+
+# How to install our own code (the "src/verihand" folder) in the project
+# environment, so that every script and test can import it.
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15"]
+build-backend = "uv_build"
