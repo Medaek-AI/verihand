@@ -1,0 +1,16 @@
+# Reference texts: what is really written on each image, mistakes included.
+# The images are private, so they are not in the repository.
+
+[fr]
+fr_1 = "Le rendez-vous est fixé au mardi 17 mars 2026 à 14h30."
+fr_2 = "Ma sœur a reçu le colis abîmé près du château."
+fr_3 = "Il faut payer 1748,50 € avant le 11 juillet."
+fr_4 = "Madame Lefèvre habite au 72, rue des Églantiers à Nîmes."
+fr_5 = "J'ai mangé une chaise avant de partir au marché."
+
+[ar]
+ar_1 = "موعدنا توم الثلاثاء 17 مارس على الساعة 14:30"
+ar_2 = "ذهبت فاطمة إلى المكتبة القديمة في أول أيام الأسبوع"
+ar_3 = "دفع أحمد ٣٢٥ دينارا ثم أخذ ٧٨ كتابا"
+ar_4 = "مشى يحيى إلى الشاطئ ثم التقى بصديقه علي"
+ar_5 = "أكلت كرسيا قبل الذهاب إلى السوق"
