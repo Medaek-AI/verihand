@@ -18,6 +18,7 @@ requires-python = "==3.12.*"
 # Libraries needed by the project.
 # "uv add NAME" installs a library and adds it to this list.
 dependencies = [
+    "jiwer>=4.0.0",
     "streamlit>=1.69.0",
 ]
 
