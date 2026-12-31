@@ -26,6 +26,7 @@ dependencies = [
 # Install them with: uv sync --extra local
 [project.optional-dependencies]
 local = [
+    "rich>=15.0.0",
     "torch>=2.16.0",
     "transformers>=5.27.1",
 ]
