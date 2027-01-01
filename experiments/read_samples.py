@@ -34,7 +34,14 @@ LOGS = Path("logs")
 parser = argparse.ArgumentParser()
 parser.add_argument("reader", choices=READERS)
 parser.add_argument("--language", choices=["fr", "ar"], default="fr")
+parser.add_argument("--force", action="store_true", help="replace the saved results")
 options = parser.parse_args()
+
+# Our local readers never choose words at random (do_sample=False), so the same image
+# gives the same text. If the results are saved, stop here, unless --force is used.
+results_path = RESULTS / f"{options.reader}_{options.language}.json"
+if results_path.exists() and not options.force:
+    parser.exit(message=f"Already saved in {results_path}. Use --force to read again.\n")
 
 # Hide the warnings of the libraries, to keep the results readable.
 # Real errors are still displayed.
@@ -118,7 +125,6 @@ results = {
     "characters": total_characters,
     "lines": lines,
 }
-results_path = RESULTS / f"{options.reader}_{options.language}.json"
 RESULTS.mkdir(parents=True, exist_ok=True)
 # ensure_ascii=False: write "é" and Arabic letters as they are, not as codes.
 results_path.write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
