@@ -5,33 +5,24 @@
 import tomllib
 from pathlib import Path
 
-# torch does the calculations. Image opens pictures.
-# TrOCRProcessor prepares the image and decodes the answer.
-# VisionEncoderDecoderModel is the TrOCR model itself, which reads the image.
 # rich displays colors in the terminal.
 import huggingface_hub
-import torch
 import transformers
-from PIL import Image
 from rich.console import Console
 from rich.text import Text
-from transformers import TrOCRProcessor, VisionEncoderDecoderModel
 
-# Our own code, from src/verihand/metrics.py.
+# Our own code, from the src/verihand folder.
 from verihand.metrics import character_error_rate, count_errors, find_differences, normalize
-
-# Name of the model on Hugging Face (license: MIT).
-MODEL_NAME = "agomberto/trocr-large-handwritten-fr"
+from verihand.readers import TrOCRReader
 
 # Images to read. They are private, so they are not in the repository.
 SAMPLES = Path("data/samples")
 
-# What is really written on these images, and the language to read ("fr" or "ar").
+# What is really written on these images.
 TEXTS_PATH = Path("experiments/sample_texts.toml")
-LANGUAGE = "fr"
 
-# Use the NVIDIA GPU ("cuda") if there is one, otherwise the CPU (slower).
-device = "cuda" if torch.cuda.is_available() else "cpu"
+# Language to read ("fr" or "ar").
+LANGUAGE = "fr"
 
 # Hide the warnings of the libraries, to keep the results readable.
 # Real errors are still displayed.
@@ -45,28 +36,7 @@ console = Console(highlight=False)
 console.print()
 
 # Loading is slow, so it is done only once, before reading the lines.
-# The first run downloads the files (about 2 GB) to ~/.cache/huggingface.
-
-# The processor prepares the image for the model, then decodes its output.
-processor = TrOCRProcessor.from_pretrained(MODEL_NAME)
-
-# TrOCR has two parts: an encoder for the image and a decoder for the text.
-model = VisionEncoderDecoderModel.from_pretrained(MODEL_NAME).to(device)
-
-
-def read_line(image_path):
-    """Return the text that the model reads on the image of one line."""
-    # The model expects an RGB image (three color channels).
-    image = Image.open(image_path).convert("RGB")
-
-    # Convert the image into numbers, on the same device as the model.
-    pixels = processor(images=image, return_tensors="pt").pixel_values.to(device)
-
-    # The model generates the text token by token (a token is a piece of a word).
-    tokens = model.generate(pixels)
-
-    # Decode the tokens, without the special ones (such as "end of text").
-    return processor.batch_decode(tokens, skip_special_tokens=True)[0]
+reader = TrOCRReader()
 
 
 def rate_color(rate):
@@ -107,7 +77,7 @@ total_errors = 0
 total_characters = 0
 
 for name, expected in expected_texts.items():
-    read = read_line(SAMPLES / f"{name}.jpg")
+    read = reader.read(SAMPLES / f"{name}.jpg")
 
     show_line(name, expected, read)
 
