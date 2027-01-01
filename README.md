@@ -37,3 +37,9 @@ Then open <http://localhost:8501> in your browser.
 - [ ] **v0.3**: English
 - [ ] **v0.4**: adapt a model to one person's handwriting
 - [ ] **v1.0**: complete demo in the three languages
+
+## Known limitations
+
+- Some terminals, such as the one in VS Code, do not display Arabic correctly:
+  the letters are separated and in the wrong direction. The text itself is correct.
+  Read it in the files of `experiments/results` instead.

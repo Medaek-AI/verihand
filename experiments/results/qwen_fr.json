@@ -1,0 +1,35 @@
+{
+  "reader": "qwen",
+  "model": "Qwen/Qwen3.5-4B",
+  "language": "fr",
+  "date": "2027-01-01",
+  "errors": 9,
+  "characters": 248,
+  "lines": [
+    {
+      "name": "fr_1",
+      "expected": "Le rendez-vous est fixé au mardi 17 mars 2026 à 14h30.",
+      "read": "Le rendez-vous est fixé au mardi 17 mars 2026 à 14h30.\n"
+    },
+    {
+      "name": "fr_2",
+      "expected": "Ma sœur a reçu le colis abîmé près du château.",
+      "read": "Ma soeur a reçu le colis abîmé près du château.\n"
+    },
+    {
+      "name": "fr_3",
+      "expected": "Il faut payer 1748,50 € avant le 11 juillet.",
+      "read": "Il faut payer 1748,50 $ avant le 11 juillet.\n"
+    },
+    {
+      "name": "fr_4",
+      "expected": "Madame Lefèvre habite au 72, rue des Églantiers à Nîmes.",
+      "read": "Madame lefiere habite au 72, rue des Eglantiers à Nîmes.\n"
+    },
+    {
+      "name": "fr_5",
+      "expected": "J'ai mangé une chaise avant de partir au marché.",
+      "read": "j'ai mangé une chaise avant de partir au marche.\n"
+    }
+  ]
+}

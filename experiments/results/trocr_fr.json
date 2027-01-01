@@ -1,0 +1,35 @@
+{
+  "reader": "trocr",
+  "model": "agomberto/trocr-large-handwritten-fr",
+  "language": "fr",
+  "date": "2027-01-01",
+  "errors": 53,
+  "characters": 248,
+  "lines": [
+    {
+      "name": "fr_1",
+      "expected": "Le rendez-vous est fixé au mardi 17 mars 2026 à 14h30.",
+      "read": "le rendez-vaux est sixé au mardi 17 mars 2026 à 1430"
+    },
+    {
+      "name": "fr_2",
+      "expected": "Ma sœur a reçu le colis abîmé près du château.",
+      "read": "Ha soeur a sesu le colis abrème prère du chêteau"
+    },
+    {
+      "name": "fr_3",
+      "expected": "Il faut payer 1748,50 € avant le 11 juillet.",
+      "read": "Ilfunt seize 1748, & quart le M juillet"
+    },
+    {
+      "name": "fr_4",
+      "expected": "Madame Lefèvre habite au 72, rue des Églantiers à Nîmes.",
+      "read": "Hadame le Seure habité au 72, eue des Eglantiere à Nimes"
+    },
+    {
+      "name": "fr_5",
+      "expected": "J'ai mangé une chaise avant de partir au marché.",
+      "read": "J'ai mangé une chaise avons de parties au marche"
+    }
+  ]
+}
