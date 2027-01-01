@@ -2,7 +2,7 @@
 
 Handwritten text recognition for French, Arabic and English, with human verification.
 
-> **Status: early development.** The application only shows a home page for now.
+> **Status: early development.** The application only shows saved test readings for now.
 
 ## Why this project?
 
@@ -42,4 +42,4 @@ Then open <http://localhost:8501> in your browser.
 
 - Some terminals, such as the one in VS Code, do not display Arabic correctly:
   the letters are separated and in the wrong direction. The text itself is correct.
-  Read it in the files of `experiments/results` instead.
+  Read it in the web application, or in the files of `experiments/results`, instead.

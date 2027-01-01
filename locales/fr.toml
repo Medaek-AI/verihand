@@ -7,3 +7,10 @@ subtitle = "Transcription de documents manuscrits, avec vérification humaine."
 
 # Message in the blue box, until the first version is ready.
 under_construction = "Projet en cours de construction."
+
+# Results of the readers on the sample lines.
+results_title = "Lectures enregistrées"
+results_choice = "Modèle et langue"
+error_rate = "Caractères faux"
+# The two spaces before "\n" are required: they make a line break in Markdown.
+colors_help = "Première ligne : ce qui est écrit, avec en vert ce qui a été mal lu.  \nSeconde ligne : ce que le modèle a lu, avec ses erreurs en rouge."
