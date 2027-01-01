@@ -1,7 +1,9 @@
 # Evaluate a local model on the handwritten sample lines.
-# Run it from the project root with:
-# uv run --extra local python experiments/read_samples.py
+# Run it from the project root with the name of a reader, for example:
+# uv run --extra local python experiments/read_samples.py qwen
+# uv run --extra local python experiments/read_samples.py qwen --language ar
 
+import argparse
 import tomllib
 from pathlib import Path
 
@@ -13,7 +15,10 @@ from rich.text import Text
 
 # Our own code, from the src/verihand folder.
 from verihand.metrics import character_error_rate, count_errors, find_differences, normalize
-from verihand.readers import TrOCRReader
+from verihand.readers import QwenReader, TrOCRReader
+
+# Name of each reader in the command line.
+READERS = {"trocr": TrOCRReader, "qwen": QwenReader}
 
 # Images to read. They are private, so they are not in the repository.
 SAMPLES = Path("data/samples")
@@ -21,8 +26,11 @@ SAMPLES = Path("data/samples")
 # What is really written on these images.
 TEXTS_PATH = Path("experiments/sample_texts.toml")
 
-# Language to read ("fr" or "ar").
-LANGUAGE = "fr"
+# Read the command line. argparse also checks the values and writes the --help page.
+parser = argparse.ArgumentParser()
+parser.add_argument("reader", choices=READERS)
+parser.add_argument("--language", choices=["fr", "ar"], default="fr")
+options = parser.parse_args()
 
 # Hide the warnings of the libraries, to keep the results readable.
 # Real errors are still displayed.
@@ -36,7 +44,7 @@ console = Console(highlight=False)
 console.print()
 
 # Loading is slow, so it is done only once, before reading the lines.
-reader = TrOCRReader()
+reader = READERS[options.reader]()
 
 
 def rate_color(rate):
@@ -70,7 +78,7 @@ def show_line(name, expected, read):
 
 # The right text of each line: {"fr_1": "Le rendez-vous...", "fr_2": ...}.
 with open(TEXTS_PATH, "rb") as file:
-    expected_texts = tomllib.load(file)[LANGUAGE]
+    expected_texts = tomllib.load(file)[options.language]
 
 # Totals for all the lines together.
 total_errors = 0
